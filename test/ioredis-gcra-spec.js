@@ -4,7 +4,7 @@ import RedisGCRA from '../lib/index.js';
 describe('ioRedis-RedisGCRA', () => {
   let redis, limiter;
   before(() => {
-    redis = new Redis({ db: 4, host: process.env.REDIS_HOST || 'localhost' });
+    redis = new Redis({ protocol: 2, db: 4, host: process.env.REDIS_HOST || 'localhost' });
     redis.on('error', (err) => { throw err; });
     limiter = RedisGCRA({ redis });
   });

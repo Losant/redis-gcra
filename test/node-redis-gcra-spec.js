@@ -1,15 +1,17 @@
-import * as Redis from 'redis';
+import * as Redis from '@redis/client';
 import RedisGCRA from '../lib/index.js';
 
 describe('Node-Redis-RedisGCRA', () => {
   let redis, limiter;
   before(async () => {
-    redis = Redis.createClient({
+    redis = await Redis.createClient({
       scripts: RedisGCRA.defineNodeRedisScripts(Redis),
-      url: `redis://@${process.env.REDIS_HOST || 'localhost'}/4`
-    });
-    await redis.connect();
-    redis.on('error', (err) => { throw err; });
+      url: `redis://@${process.env.REDIS_HOST || 'localhost'}/4`,
+      RESP: 2,
+      maintNotifications: "disabled"
+    }).on('error', (err) => { throw err; })
+      .connect();
+
     limiter = RedisGCRA({ redis });
   });
 
@@ -24,6 +26,7 @@ describe('Node-Redis-RedisGCRA', () => {
   it('should not round your tokens', async () => {
     const opts = { key: 'testKey', burst: 1, rate: 1, period: 1000, cost: 1 };
     let result = await limiter.limit(opts);
+
     result.limited.should.equal(false);
     result.remaining.should.equal(0);
     result.retryIn.should.equal(0);

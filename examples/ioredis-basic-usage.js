@@ -3,7 +3,7 @@
 import { Redis } from 'ioredis';
 import RedisGCRA from '../lib/index.js';
 
-const redis   = new Redis();
+const redis   = new Redis({ protocol: 2 });
 const limiter = RedisGCRA({ redis });
 
 const limitOpts = {
