@@ -4,19 +4,29 @@ import RedisGCRA from '../lib/index.js';
 [2, 3].forEach((RESP) => {
   describe(`Node-Redis-RedisGCRA (RESP${RESP})`, () => {
     let redis, limiter;
-    before(async () => {
-      redis = await Redis.createClient({
-        scripts: RedisGCRA.defineNodeRedisScripts(Redis),
-        url: `redis://@${process.env.REDIS_HOST || 'localhost'}/4`,
-        RESP
-      }).on('error', (err) => { throw err; })
-        .connect();
+    before(async function () {
+      try {
+        redis = await Redis.createClient({
+          scripts: RedisGCRA.defineNodeRedisScripts(Redis),
+          url: `redis://@${process.env.REDIS_HOST || 'localhost'}/4`,
+          RESP
+        }).on('error', (err) => { throw err; })
+          .connect();
+      } catch (err) {
+        // RESP3 requires the HELLO command, which was only added in Redis 6;
+        // node-redis has no fallback for it, unlike ioredis. Skip rather than
+        // fail when testing against an older server.
+        if (RESP === 3 && /unknown command.*hello/i.test(err.message)) {
+          return this.skip();
+        }
+        throw err;
+      }
 
       limiter = RedisGCRA({ redis });
     });
 
     after(() => {
-      return redis.quit();
+      return redis && redis.quit();
     });
 
     beforeEach(() => {
