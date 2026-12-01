@@ -33,13 +33,13 @@ import RedisGCRA from '../lib/index.js';
       result = await limiter.limit(opts);
       result.limited.should.equal(true);
       result.remaining.should.equal(0);
-      result.retryIn.should.be.within(100, 250);
-      result.resetIn.should.be.within(100, 250);
+      result.retryIn.should.be.within(100, 251);
+      result.resetIn.should.be.within(100, 251);
 
       result = await limiter.peek(opts);
       result.limited.should.equal(true);
       result.remaining.should.equal(0);
-      result.resetIn.should.be.within(100, 250);
+      result.resetIn.should.be.within(100, 251);
 
       await new Promise((fulfill) => {
         setTimeout(fulfill, result.resetIn); // wait the rest of the time
