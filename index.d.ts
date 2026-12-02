@@ -167,5 +167,5 @@ type RedisClientLike = {
 } & ({
   defineCommand: unknown,
 }|{
-  executeScript: unknown,
+  sendCommand: unknown,
 })
