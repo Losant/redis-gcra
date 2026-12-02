@@ -31,7 +31,7 @@ jobs:
       uses: pnpm/setup@42a113bce9c1b3720b722218fffa75cda50175ca
       with:
         install: false
-        node-version: ${{ matrix.nodejs }}
+        version: ${{ matrix.nodejs }}
     - name: Start Redis
       uses: supercharge/redis-github-action@1.7.0
       with:
