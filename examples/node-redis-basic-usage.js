@@ -1,6 +1,6 @@
 /*eslint no-console: 0*/
 
-import * as Redis from 'redis';
+import * as Redis from '@redis/client';
 import RedisGCRA from '../lib/index.js';
 
 const redis = Redis.createClient({

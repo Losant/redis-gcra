@@ -1,6 +1,6 @@
 {
   "name": "redis-gcra",
-  "version": "0.7.0",
+  "version": "1.0.0",
   "description": "Rate limiting based on Generic Cell Rate Algorithm",
   "main": "lib/index.js",
   "types": "index.d.ts",
@@ -11,6 +11,7 @@
   "keywords": [
     "GCRA",
     "redis",
+    "valkey",
     "limit",
     "throttle"
   ],
@@ -23,9 +24,9 @@
     "lib": "./lib"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
-  "packageManager": "pnpm@10.29.3",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
     "lint": "eslint . --ext .js",
     "lint:fix": "pnpm lint --fix",
@@ -42,18 +43,23 @@
     "*.js": "eslint"
   },
   "devDependencies": {
-    "@losant/eslint-config-losant": "^2.0.1",
+    "@losant/eslint-config-losant": "^3.0.0",
+    "@redis/client": "^6.4.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.2.7",
-    "mocha": "^11.7.5",
+    "ioredis": "^6.1.0",
+    "iovalkey": "^0.4.0",
+    "lint-staged": "^17.6.3",
+    "mocha": "^12.0.3",
     "should": "^13.2.3",
-    "ioredis": ">=4.0.0 <6.0.0",
-    "redis": ">=4.1.0 <5.0.0"
+    "timekeeper": "^2.3.1"
   },
   "mocha": {
     "reporter": "spec",
-    "recursive": true,
-    "require": "should",
+    "spec": "test/**/*-spec.js",
+    "require": [
+      "should",
+      "./test/support/global-hooks.js"
+    ],
     "check-leaks": true
   }
 }

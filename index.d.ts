@@ -165,7 +165,7 @@ export type RedisGCRAOptions = {
 type RedisClientLike = {
   del: unknown,
 } & ({
-  defineCommand: unknown,
+  defineCommand: unknown, // ioredis, iovalkey
 }|{
-  executeScript: unknown,
+  sendCommand: unknown, // @redis/client
 })

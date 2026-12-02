@@ -2,6 +2,18 @@
 
 ***
 
+## 1.0.0 - 2026-12-01
+
+- Add support for node-redis 6 and ioredis 6.
+- Add and verify support for Valkey, including the `iovalkey` client, with a CI matrix that runs the test suite against real Valkey servers.
+- **Breaking:** Drop support for node-redis 5 (and earlier). `defineNodeRedisScripts` requires node-redis 6's `parseCommand`-based script API, so scripts defined with node-redis 5's `transformArguments` will no longer work.
+- Switch node-redis dev dependency from `redis` to `@redis/client`.
+- Update `defineNodeRedisScripts` for node-redis 6's `parseCommand`-based script API, replacing the removed `transformArguments`.
+- Detect node-redis clients via `sendCommand` instead of the now-private `executeScript`.
+- Drop support for Node 20, add Node 26 and 27 to test suite.
+- Add `pnpm lint` to CI and a scheduled VEX-generation workflow.
+- Update development/test dependencies.
+
 ## 0.7.0 - 2026-02-11
 
 - Add Node 24 and Node 25 to test suite.

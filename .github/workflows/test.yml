@@ -11,7 +11,7 @@ jobs:
   test:
     strategy:
       matrix:
-        nodejs: [ '20', '22', '24', '25' ]
+        nodejs: [ '22', '24', '26', '27' ]
         redis-version: [4, 5, 6, 7, 8]
     runs-on: ubuntu-latest
     permissions:
@@ -20,22 +20,57 @@ jobs:
       pull-requests: write
     steps:
     - name: Cancel Previous Runs
-      uses: styfle/cancel-workflow-action@0.11.0
+      # tag 0.13.1
+      uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66
       with:
         access_token: ${{ github.token }}
-    - name: Checkout
-      uses: actions/checkout@v4
+    # tag v6.0.2
+    - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+    # tag v3.0.1
     - name: Setup pnpm
-      uses: pnpm/action-setup@v4
+      uses: pnpm/setup@42a113bce9c1b3720b722218fffa75cda50175ca
       with:
-        run_install: false
-    - name: Use Node.js ${{ matrix.nodejs }}
-      uses: actions/setup-node@v4
-      with:
-        node-version: ${{ matrix.nodejs }}
+        install: false
+        runtime: node@${{ matrix.nodejs }}
+        save-cache: false
+        require-lockfile: true
     - name: Start Redis
       uses: supercharge/redis-github-action@1.7.0
       with:
         redis-version: ${{ matrix.redis-version }}
     - run: pnpm install --frozen-lockfile
+    - run: pnpm lint
+    - run: pnpm test
+
+  test-valkey:
+    strategy:
+      matrix:
+        nodejs: [ '22', '24', '26', '27' ]
+        valkey-version: [7, 8, 9]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+      pull-requests: write
+    steps:
+    - name: Cancel Previous Runs
+      # tag 0.13.1
+      uses: styfle/cancel-workflow-action@d07a454dad7609a92316b57b23c9ccfd4f59af66
+      with:
+        access_token: ${{ github.token }}
+    # tag v6.0.2
+    - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+    # tag v3.0.1
+    - name: Setup pnpm
+      uses: pnpm/setup@42a113bce9c1b3720b722218fffa75cda50175ca
+      with:
+        install: false
+        runtime: node@${{ matrix.nodejs }}
+    - name: Start Valkey
+      # tag v1
+      uses: felipet/valkey-action@aca16af1239142876c123f70a4fc38d416028021
+      with:
+        valkey version: ${{ matrix.valkey-version }}
+    - run: pnpm install --frozen-lockfile
+    - run: pnpm lint
     - run: pnpm test
