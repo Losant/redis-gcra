@@ -5,6 +5,7 @@
 ## 1.0.0 - 2026-12-01
 
 - Add support for node-redis 6 and ioredis 6.
+- Add and verify support for Valkey, including the `iovalkey` client, with a CI matrix that runs the test suite against real Valkey servers.
 - **Breaking:** Drop support for node-redis 5 (and earlier). `defineNodeRedisScripts` requires node-redis 6's `parseCommand`-based script API, so scripts defined with node-redis 5's `transformArguments` will no longer work.
 - Switch node-redis dev dependency from `redis` to `@redis/client`.
 - Update `defineNodeRedisScripts` for node-redis 6's `parseCommand`-based script API, replacing the removed `transformArguments`.
