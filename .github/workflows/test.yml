@@ -32,6 +32,8 @@ jobs:
       with:
         install: false
         runtime: node@${{ matrix.nodejs }}
+        save-cache: false
+        require-lockfile: true
     - name: Start Redis
       uses: supercharge/redis-github-action@1.7.0
       with:
