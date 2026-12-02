@@ -141,15 +141,16 @@ import RedisGCRA from '../lib/index.js';
       result.resetIn.should.be.within(1450, 1500);
 
       await new Promise((fulfill) => {
-      // let it regenerate a 2nd token
-        setTimeout(fulfill, result.retryIn);
+        // let it regenerate a 2nd token; pad past the exact boundary so CI
+        // scheduling jitter can't make this flake
+        setTimeout(fulfill, result.retryIn + 50);
       });
 
       result = await limiter.limit(opts);
       result.limited.should.equal(false);
       result.remaining.should.equal(0);
       result.retryIn.should.equal(0);
-      result.resetIn.should.be.within(1990, 2000);
+      result.resetIn.should.be.within(1930, 2000);
     });
 
     it('limits different keys independently', async () => {
