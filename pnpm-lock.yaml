@@ -206,6 +206,9 @@ importers:
       should:
         specifier: ^13.2.3
         version: 13.2.3
+      timekeeper:
+        specifier: ^2.3.1
+        version: 2.3.1
 
 packages:
 
@@ -875,6 +878,9 @@ packages:
     resolution: {integrity: sha512-NHFiWnAbMJxNNpBwiO7jJVGDuqMxT9/oV8v57RR+fgBQShkJil5inGD8/xWy0hjLyHQyX1tu27QANhlz3KBqCg==}
     engines: {node: '>=6'}
 
+  timekeeper@2.3.1:
+    resolution: {integrity: sha512-LeQRS7/4JcC0PgdSFnfUiStQEdiuySlCj/5SJ18D+T1n9BoY7PxKFfCwLulpHXoLUFr67HxBddQdEX47lDGx1g==}
+
   tinyexec@1.4.0:
     resolution: {integrity: sha512-PV6lIcJQh57aFeJDwx16JNHmgFRh5xguzallrDW1qe8nAghYgr5MKz2K5k7wEyV/ygZhdnIAP8+HZSarHPBCsg==}
     engines: {node: '>=18'}
@@ -1500,6 +1506,8 @@ snapshots:
       has-flag: 4.0.0
 
   tapable@2.3.4: {}
+
+  timekeeper@2.3.1: {}
 
   tinyexec@1.4.0: {}
 

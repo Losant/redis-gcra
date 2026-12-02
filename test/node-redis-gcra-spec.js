@@ -1,4 +1,5 @@
 import * as Redis from '@redis/client';
+import tk from 'timekeeper';
 import RedisGCRA from '../lib/index.js';
 
 [2, 3].forEach((RESP) => {
@@ -24,11 +25,9 @@ import RedisGCRA from '../lib/index.js';
 
       limiter = RedisGCRA({ redis });
     });
-
     after(() => {
       return redis && redis.quit();
     });
-
     beforeEach(() => {
       return redis.flushDb();
     });
@@ -42,9 +41,7 @@ import RedisGCRA from '../lib/index.js';
       result.retryIn.should.equal(0);
       result.resetIn.should.be.within(990, 1000);
 
-      await new Promise((fulfill) => {
-        setTimeout(fulfill, result.resetIn * 0.75); // wait 3/4 of the time
-      });
+      tk.travel(Date.now() + result.resetIn * 0.75); // move 3/4 of the time forward
 
       result = await limiter.limit(opts);
       result.limited.should.equal(true);
@@ -57,9 +54,7 @@ import RedisGCRA from '../lib/index.js';
       result.remaining.should.equal(0);
       result.resetIn.should.be.within(100, 250);
 
-      await new Promise((fulfill) => {
-        setTimeout(fulfill, result.resetIn); // wait the rest of the time
-      });
+      tk.travel(Date.now() + result.resetIn); // move the rest of the time forward
 
       result = await limiter.limit(opts);
       result.limited.should.equal(false);
@@ -129,10 +124,7 @@ import RedisGCRA from '../lib/index.js';
       peekResult.remaining.should.equal(0);
       peekResult.resetIn.should.be.within(1960, 2000);
 
-      await new Promise((fulfill) => {
-      // let it regenerate 1 token
-        setTimeout(fulfill, result.retryIn - 500);
-      });
+      tk.travel(Date.now() + (result.retryIn - 500)); // let it regenerate 1 token
 
       result = await limiter.limit(opts);
       result.limited.should.equal(true);
@@ -140,17 +132,13 @@ import RedisGCRA from '../lib/index.js';
       result.retryIn.should.be.within(450, 1000);
       result.resetIn.should.be.within(1450, 1500);
 
-      await new Promise((fulfill) => {
-        // let it regenerate a 2nd token; pad past the exact boundary so CI
-        // scheduling jitter can't make this flake
-        setTimeout(fulfill, result.retryIn + 50);
-      });
+      tk.travel(Date.now() + result.retryIn); // let it regenerate a 2nd token
 
       result = await limiter.limit(opts);
       result.limited.should.equal(false);
       result.remaining.should.equal(0);
       result.retryIn.should.equal(0);
-      result.resetIn.should.be.within(1930, 2000);
+      result.resetIn.should.be.within(1990, 2000);
     });
 
     it('limits different keys independently', async () => {
