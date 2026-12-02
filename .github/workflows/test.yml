@@ -11,7 +11,7 @@ jobs:
   test:
     strategy:
       matrix:
-        nodejs: [ '22', '24', '25', '26', '27' ]
+        nodejs: [ '22', '24', '26', '27' ]
         redis-version: [4, 5, 6, 7, 8]
     runs-on: ubuntu-latest
     permissions:

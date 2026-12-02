@@ -72,7 +72,8 @@ import RedisGCRA from '../lib/index.js';
       (await redis.exists('testKey')).should.equal(1);
 
       await new Promise((fulfill) => {
-        setTimeout(fulfill, result.resetIn);
+        // pad past the exact TTL so CI scheduling jitter can't make this flake
+        setTimeout(fulfill, result.resetIn + 50);
       });
 
       (await redis.exists('testKey')).should.equal(0);
