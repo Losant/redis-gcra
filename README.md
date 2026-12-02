@@ -2,7 +2,7 @@
 
 ![Build Status](https://github.com/Losant/redis-gcra/actions/workflows/test.yml/badge.svg?branch=master) [![npm version](https://badge.fury.io/js/redis-gcra.svg)](https://badge.fury.io/js/redis-gcra)
 
-This module is an implementation of [GCRA](https://en.wikipedia.org/wiki/Generic_cell_rate_algorithm) for rate limiting based on [Redis](https://redis.io/).
+This module is an implementation of [GCRA](https://en.wikipedia.org/wiki/Generic_cell_rate_algorithm) for rate limiting based on [Redis](https://redis.io/) or [Valkey](https://valkey.io/).
 
 * [Installation](#installation)
 * [API Documentation](#api-documentation)
@@ -12,6 +12,7 @@ This module is an implementation of [GCRA](https://en.wikipedia.org/wiki/Generic
     * [peek](#peek-key-burst-rate-period-)
     * [reset](#reset)
 * [Node-redis usage](#node-redis-usage)
+* [Valkey usage](#valkey-usage)
 * [Example](#example)
 * [Inspiration](#inspiration)
 * [License](#license)
@@ -44,7 +45,7 @@ It takes the following options:
 
 | Option | Type | Default | Description |
 | :----- | :--- | ------- | :---------- |
-| redis | [ioredis](https://www.npmjs.com/package/ioredis) or [node-redis](https://www.npmjs.com/package/redis) instance* | | **Required.** The Redis client to be used. _(* If you use node-redis, additional setup work is required; see below. You may also use a Redis-client-like wrapper that exposes the [defineCommand](https://www.npmjs.com/package/ioredis#lua-scripting) method and the Redis `del` method.)_ |
+| redis | [ioredis](https://www.npmjs.com/package/ioredis), [iovalkey](https://www.npmjs.com/package/iovalkey), or [node-redis](https://www.npmjs.com/package/redis) instance* | | **Required.** The Redis or Valkey client to be used. _(* If you use node-redis, additional setup work is required; see below. You may also use a Redis-client-like wrapper that exposes the [defineCommand](https://www.npmjs.com/package/ioredis#lua-scripting) method and the Redis `del` method.)_ |
 | keyPrefix | String | | A prefix for any keys that this limiter instance tries to create/access. |
 | burst | Number | 60 | The default burst value for this limiter instance. If provided, must be a number greater than or equal to 1. |
 | rate | Number | 1 | The default rate value for this limiter instance. If provided, must be a number greater than or equal to 1. |
@@ -173,6 +174,20 @@ const redis = Redis.createClient({
   }
 });
 
+const limiter = RedisGCRA({ redis });
+
+(...)
+```
+
+## Valkey usage
+
+[Valkey](https://valkey.io/) is a drop-in replacement for Redis, so any of the clients above will work against a Valkey server without any changes. If you'd rather use a Valkey-maintained client, [iovalkey](https://www.npmjs.com/package/iovalkey) is a fork of ioredis and works identically to the ioredis usage shown above:
+
+```js
+import { Valkey } from 'iovalkey';
+import RedisGCRA from 'redis-gcra';
+
+const redis = new Valkey();
 const limiter = RedisGCRA({ redis });
 
 (...)
